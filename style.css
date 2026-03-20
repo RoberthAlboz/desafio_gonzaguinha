@@ -1,0 +1,329 @@
+/* =========================================
+   COMPORTAMENTO DA PÁGINA E SCROLL
+   ========================================= */
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 100px; 
+}
+
+/* =========================================
+   VARIÁVEIS DE CORES (MODO CLARO PADRÃO)
+   ========================================= */
+:root {
+    --cor-primaria: #dc0747;       
+    --cor-primaria-hover: #a50011; 
+    
+    --bg-body: #fafaf9;            
+    --bg-card: #ffffff;            
+    --bg-destaque: #f4f4f5;        
+    
+    --texto-principal: #27272a;    
+    --texto-escuro: #09090b;       
+    --texto-mudo: #71717a;         
+    
+    --borda-padrao: #e4e4e7;       
+    --sombra-card: 0 10px 40px -10px rgba(0,0,0,0.08);
+    --raio-borda: 16px;            
+    
+    --nota-bg: #fefce8;            
+    --nota-borda: #facc15;         
+}
+
+/* =========================================
+   ESTILOS GERAIS & OVERRIDES
+   ========================================= */
+* {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body) !important;
+    background-image: radial-gradient(var(--borda-padrao) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--texto-principal);
+    line-height: 1.6;
+    transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+ul, ol {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+/* Forçando os elementos a transitarem as cores suavemente */
+.card, .sidebar, .navbar, textarea#note-input, .card-centered ul li {
+    background-color: var(--bg-card) !important;
+    transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease;
+}
+
+/* Forçando TÍTULOS a assumirem a cor certa (Vencendo o Bootstrap) */
+h1, h2, h3, h4, .h1, .h2, .h3, .h4, .navbar-brand {
+    color: var(--texto-escuro) !important;
+    transition: color 0.8s ease;
+}
+
+/* Forçando PARÁGRAFOS e LISTAS a assumirem a cor principal */
+p, li {
+    color: var(--texto-principal) !important;
+    transition: color 0.8s ease;
+}
+
+/* =========================================
+   NAVBAR & HEADER
+   ========================================= */
+.navbar {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borda-padrao);
+}
+
+:root[data-theme="paixao"] .navbar {
+    background: rgba(43, 4, 13, 0.8) !important;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.05em;
+}
+
+.jumbotron-custom {
+    background: transparent;
+    color: var(--texto-escuro);
+    border-bottom: 1px solid var(--borda-padrao);
+}
+
+.jumbotron-custom h1 {
+    font-weight: 800;
+    letter-spacing: -0.05em; 
+    background: linear-gradient(135deg, var(--texto-escuro), var(--cor-primaria));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.jumbotron-custom p {
+    font-weight: 500;
+    color: var(--texto-mudo) !important;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+   ========================================= */
+.lyrics-text {
+    font-size: 1.15rem;
+    border-left: 4px solid var(--cor-primaria);
+    padding-left: 15px;
+    margin-bottom: 15px;
+}
+
+h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.card {
+    border-radius: var(--raio-borda);
+    border: 1px solid var(--borda-padrao);
+    box-shadow: var(--sombra-card);
+    padding: 35px;
+}
+
+.card:hover {
+    transform: translateY(-2px); 
+    transition: transform 0.3s ease;
+}
+
+.card ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--borda-padrao);
+}
+.card ul li:last-child {
+    border-bottom: none;
+}
+
+.card-text.italic {
+    font-style: italic;
+    color: var(--texto-principal) !important;
+    padding: 18px;
+    background: var(--nota-bg);
+    border-left: 5px solid var(--nota-borda);
+    border-radius: 12px;
+}
+
+.card-centered ul {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card-centered ul li {
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--borda-padrao);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.card-centered ul li:hover { 
+    border-color: var(--cor-primaria);
+    transform: translateX(4px);
+}
+
+.card-centered ul li strong {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--cor-primaria);
+    margin-bottom: 8px;
+}
+
+/* =========================================
+   SIDEBAR & BLOCO DE NOTAS
+   ========================================= */
+.sidebar {
+    padding: 24px;
+    border-radius: var(--raio-borda);
+    border: 1px solid var(--borda-padrao);
+    position: sticky;
+    top: 90px;
+    box-shadow: var(--sombra-card);
+}
+
+.sidebar h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--texto-mudo) !important;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: var(--texto-mudo) !important;
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.sidebar ul li a:hover {
+    background: var(--bg-destaque);
+    color: var(--texto-escuro) !important;
+    transform: translateX(4px);
+}
+
+.sidebar ul li a.active {
+    background: var(--cor-primaria);
+    color: white !important;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(220, 7, 71, 0.4); 
+}
+
+.notepad-area {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+textarea#note-input {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 2px solid var(--borda-padrao);
+    border-radius: 12px;
+    resize: vertical;
+    font-size: 0.9rem;
+    color: var(--texto-principal);
+}
+
+textarea#note-input:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 4px rgba(220, 7, 71, 0.15);
+}
+
+.saved-note {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--bg-destaque);
+    border-radius: 10px;
+    border: 1px solid var(--borda-padrao);
+    margin-top: 15px;
+    transition: background-color 0.8s ease, border-color 0.8s ease;
+}
+
+.btn-delete {
+    background-color: #fef2f2;
+    color: #ef4444;
+    border: 1px solid #fca5a5;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* =========================================
+   BOTÕES GERAIS
+   ========================================= */
+.btn-primary {
+    background-color: var(--cor-primaria) !important;
+    border: none !important;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(220, 7, 71, 0.25);
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-primaria-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 7, 71, 0.35);
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+footer {
+    background-color: transparent;
+    color: var(--texto-mudo);
+    font-weight: 500;
+    border-top: 1px solid var(--borda-padrao);
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* =========================================
+   TEMA PAIXÃO (EASTER EGG)
+   ========================================= */
+:root[data-theme="paixao"] {
+    --cor-primaria: #ff2a5f;       
+    --cor-primaria-hover: #ff003c; 
+    
+    --bg-body: #2b040d;            
+    --bg-card: #4a0a18;            
+    --bg-destaque: #5e0d1f;        
+    
+    --texto-principal: #ffccd5;    
+    --texto-escuro: #ffffff;       
+    --texto-mudo: #ff99b2;         
+    
+    --borda-padrao: #801229;       
+    --sombra-card: 0 10px 40px -10px rgba(255, 0, 64, 0.3);
+    
+    --nota-bg: #3d0511;            
+    --nota-borda: #ff4d79;         
+}
